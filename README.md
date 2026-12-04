@@ -25,4 +25,4 @@
 
 Нужен Python версии 3.10 или новее. Команда запуска из папки проекта:
 
-    python -m brs --help
+    python3 -m brs --help
