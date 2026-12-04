@@ -2,7 +2,7 @@ import argparse
 
 from . import __version__
 from .models import Score
-from .rating import discipline_stats, group_rating
+from .rating import debtors, discipline_stats, group_rating
 from .storage import append_score, load_scores
 
 DEFAULT_FILE = "data/scores.csv"
@@ -30,6 +30,8 @@ def build_parser():
     stats = commands.add_parser("stats", help="сводка по дисциплинам")
     stats.add_argument("--group")
 
+    debt = commands.add_parser("debtors", help="студенты с процентом ниже порога")
+    debt.add_argument("--threshold", type=float, default=50)
     return parser
 
 
@@ -65,4 +67,7 @@ def main(argv=None):
                  s["success"], s["quality"]] for s in discipline_stats(scores, args.group)]
         print_table(["Дисциплина", "Студентов", "Средний", "Мин", "Макс",
                      "Успеваемость", "Качество"], rows)
+    elif args.command == "debtors":
+        rows = debtors(scores, args.threshold)
+        print_table(["Группа", "Студент", "Дисциплина", "Процент"], rows)
     return 0
