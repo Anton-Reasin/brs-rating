@@ -48,3 +48,7 @@
 | `data/sample_scores.csv` | пример данных |
 | `docs/` | документы проекта по этапам жизненного цикла |
 | `CHANGELOG.md` | журнал изменений |
+
+## Репозиторий
+
+https://github.com/Anton-Reasin/brs-rating
