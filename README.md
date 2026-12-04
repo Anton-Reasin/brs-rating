@@ -26,3 +26,25 @@
 Нужен Python версии 3.10 или новее. Команда запуска из папки проекта:
 
     python3 -m brs --help
+
+Примеры команд на готовом наборе данных:
+
+    python3 -m brs --file data/sample_scores.csv rating --group ПИ-101
+    python3 -m brs --file data/sample_scores.csv stats
+    python3 -m brs --file data/sample_scores.csv debtors
+
+Подробное описание команд: [docs/6_deployment/user_guide.md](docs/6_deployment/user_guide.md).
+
+## Проверка
+
+    python3 -m unittest discover -s tests
+
+## Состав репозитория
+
+| Папка или файл | Содержимое |
+| --- | --- |
+| `brs/` | исходный код программы |
+| `tests/` | модульные тесты |
+| `data/sample_scores.csv` | пример данных |
+| `docs/` | документы проекта по этапам жизненного цикла |
+| `CHANGELOG.md` | журнал изменений |
